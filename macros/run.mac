@@ -1,0 +1,6 @@
+# Set gamma energy
+/gun/particle gamma
+/gun/energy 1 MeV
+
+# Number of events
+/run/beamOn 100

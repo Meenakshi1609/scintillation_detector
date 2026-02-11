@@ -1,0 +1,41 @@
+# Open viewer
+/vis/open OGL
+
+# Create a new scene
+/vis/scene/create
+
+# Add geometry explicitly
+/vis/scene/add/volume
+/tracking/storeTrajectory 0
+
+# Draw geometry
+/vis/drawVolume
+
+# Force geometry visibility
+/vis/geometry/set/forceWireframe World
+/vis/geometry/set/forceSolid Scintillator
+/vis/geometry/set/forceWireframe PhotonDetector
+
+# Color geometry
+#/vis/geometry/set/colour Scintillator green
+#/vis/geometry/set/colour PhotonDetector white
+
+# Add axes for reference
+/vis/scene/add/axes 0 0 0 5 cm
+
+# Enable trajectories
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/scene/add/trajectories
+
+
+# Color particles
+/vis/modeling/trajectories/drawByParticleID-0/set gamma red
+/vis/modeling/trajectories/drawByParticleID-0/set e- blue
+
+# Rebuild & refresh
+/vis/viewer/rebuild
+/vis/viewer/flush
+
+# Run ONE event
+/run/beamOn 1
+
